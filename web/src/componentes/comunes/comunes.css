@@ -1,0 +1,68 @@
+.campo { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.9rem; }
+.campo input, .campo textarea, .campo select {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--acento-suave);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: inherit;
+  width: 100%;
+}
+.campo textarea { min-height: 8rem; resize: vertical; }
+.campo input:focus, .campo textarea:focus, .campo select:focus { outline: 2px solid var(--acento); }
+
+.tarjeta {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 30px rgb(59 52 47 / 8%);
+}
+.tarjeta h3 { margin-top: 0; }
+
+.boton {
+  font: inherit;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--acento);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.boton:hover:not(:disabled) { transform: translateY(-2px); }
+.boton:disabled { opacity: 0.5; cursor: default; }
+.boton-principal { background: var(--acento); color: var(--blanco); }
+.boton-secundario { background: transparent; color: var(--acento); }
+
+.radios { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.radios legend { margin-bottom: 0.4rem; }
+.radios label {
+  border: 1px solid var(--acento-suave);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  background: var(--blanco);
+  transition: background 0.2s;
+}
+.radios label.activa { background: var(--acento-suave); border-color: var(--acento); }
+.radios input { margin-right: 0.5rem; accent-color: var(--acento); }
+
+.casilla { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 1rem; cursor: pointer; }
+.casilla input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--acento); }
+
+.imagen { display: block; width: 100%; height: auto; border-radius: 12px; }
+
+.tabla-barra { display: flex; gap: 1rem; align-items: end; justify-content: space-between; flex-wrap: wrap; }
+.tabla-barra .boton { margin-bottom: 0.9rem; }
+.tabla-scroll { overflow-x: auto; background: var(--blanco); border-radius: 12px; }
+.tabla-scroll table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.tabla-scroll th, .tabla-scroll td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--acento-suave);
+  vertical-align: top;
+}
+.tabla-scroll th button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+
+.aviso-error { color: #9b2226; }

@@ -1,0 +1,18 @@
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(250 247 242 / 95%);
+  border-bottom: 1px solid var(--acento-suave);
+  text-align: center;
+}
+.menu nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; padding: 0.9rem; }
+.menu a { text-decoration: none; color: var(--texto); border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+.menu a:hover, .menu a.active { border-color: var(--acento); }
+.menu-boton { display: none; font: inherit; background: none; border: 0; padding: 0.8rem; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .menu-boton { display: inline-block; }
+  .menu nav { display: none; flex-direction: column; gap: 0.8rem; }
+  .menu nav.abierto { display: flex; }
+}

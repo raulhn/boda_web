@@ -1,0 +1,6 @@
+.confirmacion-acompanante { border: 1px solid var(--acento-suave); border-radius: 12px; margin: 0 0 1rem; }
+.confirmacion-revision { border: 0; border-radius: 16px; padding: 1.5rem; width: min(92vw, 460px); }
+.confirmacion-revision::backdrop { background: rgb(0 0 0 / 55%); }
+.confirmacion-revision dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; }
+.confirmacion-revision dt { font-weight: 600; }
+.confirmacion-revision dd { margin: 0; overflow-wrap: anywhere; }

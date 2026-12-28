@@ -1,0 +1,88 @@
+:root {
+  --fondo: #faf7f2;
+  --texto: #3b342f;
+  --acento: #8a5a44;
+  --acento-suave: #ead9cc;
+  --salvia: #7d8c76;
+  --blanco: #fff;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+}
+h1,
+h2 {
+  text-align: center;
+}
+a {
+  color: var(--acento);
+}
+
+.fondo-boda {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("img/prueba.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+  animation: aparecer 0.6s ease both;
+}
+
+.estrecha {
+  max-width: 620px;
+  margin: 0 auto;
+}
+.pie {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--salvia);
+  font-family: Georgia, serif;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

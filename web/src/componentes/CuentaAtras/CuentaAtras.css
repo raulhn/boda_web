@@ -1,0 +1,12 @@
+.cuenta { display: flex; justify-content: center; gap: clamp(0.5rem, 3vw, 1.5rem); margin: 1.5rem 0; }
+.cuenta div {
+  background: var(--blanco);
+  border-radius: 12px;
+  min-width: 4.2rem;
+  padding: 0.7rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgb(59 52 47 / 8%);
+}
+.cuenta strong { display: block; font: 400 clamp(1.6rem, 6vw, 2.4rem) Georgia, serif; font-variant-numeric: tabular-nums; }
+.cuenta span { color: var(--salvia); font-size: 0.85rem; }
+.cuenta-fin { text-align: center; font-size: 1.5rem; }
