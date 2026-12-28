@@ -1,28 +1,41 @@
-import { useEffect, useRef } from 'react';
-import './Sobre.css';
+import { useRef } from "react";
+import sobreVideo from "../../../assets/sobre.mp4";
+import "./Sobre.css";
 
 export default function Sobre({ alTerminar }) {
-  const terminar = useRef(alTerminar);
+  const video = useRef(null);
 
-  useEffect(() => {
-    const espera = setTimeout(() => terminar.current(), 4200);
-    return () => clearTimeout(espera);
-  }, []);
+  const iniciar = () => {
+    video.current?.play();
+  };
 
   return (
     <div className="sobre-fondo">
-      <div className="sobre" aria-hidden="true">
-        <div className="sobre-dorso" />
-        <div className="sobre-carta">
-          <span>Laura &amp; Raúl</span>
-          <small>¡Nos casamos!</small>
-          <small>23·10·2027</small>
-        </div>
-        <div className="sobre-frente" />
-        <div className="sobre-solapa" />
-        <div className="sobre-sello">L&amp;R</div>
+      <div
+        className="sobre-video-contenedor"
+        role="button"
+        tabIndex="0"
+        onClick={iniciar}
+        onKeyDown={(evento) => {
+          if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            iniciar();
+          }
+        }}
+        aria-label="Abrir la invitación"
+      >
+        <video
+          ref={video}
+          className="sobre-video"
+          src={sobreVideo}
+          playsInline
+          preload="auto"
+          onEnded={alTerminar}
+        />
+        <span className="sobre-video-ayuda">
+          Pulsa para abrir la invitación
+        </span>
       </div>
-      <button type="button" className="sobre-saltar" onClick={alTerminar}>Saltar</button>
     </div>
   );
 }
