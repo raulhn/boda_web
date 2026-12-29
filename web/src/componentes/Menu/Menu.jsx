@@ -8,6 +8,7 @@ const SECCIONES = [
   ["/lugar", "El lugar"],
   ["/galeria", "Galería"],
   ["/confirmar", "Confirmar asistencia"],
+  ["/regalos", "Regalos y Contacto"],
 ];
 
 export default function Menu() {

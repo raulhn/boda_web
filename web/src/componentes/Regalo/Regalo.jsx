@@ -1,4 +1,5 @@
 import "./Regalo.css";
+import { LuCopy } from "react-icons/lu";
 export default function Regalo() {
   return (
     <div className="card-regalo">
@@ -11,7 +12,22 @@ export default function Regalo() {
         ayudarnos a seguir construyendo nuestro futuro juntos, podéis hacerlo a
         través del siguiente número de cuenta.
       </p>
-      <b> ES84 0182 1051 1402 0251 4124</b>
+      <div style={{ justifyContent: "center" }}>
+        <b> ES84 0182 1051 1402 0251 4124</b>{" "}
+        <button
+          onClick={() =>
+            navigator.clipboard.writeText("ES84 0182 1051 1402 0251 4124")
+          }
+          style={{
+            textDecoration: "none",
+            border: "none",
+            background: "none",
+            cursor: "pointer",
+          }}
+        >
+          <LuCopy />
+        </button>
+      </div>
     </div>
   );
 }

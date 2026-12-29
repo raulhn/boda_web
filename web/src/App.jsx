@@ -10,6 +10,7 @@ import Menu from "./componentes/Menu/Menu.jsx";
 import Novios from "./componentes/Novios/Novios.jsx";
 import Privacidad from "./componentes/Privacidad/Privacidad.jsx";
 import Sobre from "./componentes/Sobre/Sobre.jsx";
+import Regalo from "./componentes/Regalo/Regalo.jsx";
 import "./App.css";
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/contacto" element={<Contacto />} />
               <Route path="/privacidad" element={<Privacidad />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/regalos" element={<Regalo />} />
               <Route path="*" element={<Inicio />} />
             </Routes>
           </main>
