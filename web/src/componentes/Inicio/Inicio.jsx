@@ -10,15 +10,15 @@ export default function Inicio() {
   return (
     <div className="inicio">
       <h1>Laura &amp; Raúl</h1>
-      <p className="inicio-fecha">Sábado, 23 de octubre de 2027 · 12:00</p>
+      <p className="inicio-fecha">Sábado 23 de octubre de 2027</p>
       <div className="inicio-foto">
         <Imagen src="/galeria/foto-04.jpg" alt="Laura y Raúl abrazados" loading="eager" />
       </div>
       <CuentaAtras />
       <div className="estrecha">
         <Card titulo="El día de la boda">
-          <p><strong>12:00</strong> · Ceremonia en la Parroquia del Rosario de Torre Pacheco.</p>
-          <p>Después, celebración en la Finca Jurosa (El Jimenado).</p>
+          <p><strong>12:00</strong> · Ceremonia religiosa en la Parroquia Nuestra del Rosario de Torre Pacheco.</p>
+          <p><strong>14:30</strong> ·Cóctel de bienvenida y celebración en Finca Jurosa, El Jimenado. </p>
           <p><Link to="/lugar">Ver mapa y cómo llegar</Link></p>
         </Card>
         <p className="inicio-accion">
