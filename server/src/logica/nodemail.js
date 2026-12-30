@@ -1,5 +1,5 @@
-const nodemailer = require("nodemailer");
-const { google } = require("googleapis");
+import nodemailer from "nodemailer";
+import { google } from "googleapis";
 const { OAuth2 } = google.auth;
 
 //https://ichi.pro/es/cree-su-propia-api-de-correo-con-nodemailer-gmail-y-google-oauth2-44935173737847
@@ -69,4 +69,4 @@ async function enviarEmail(to, subject, html, adjuntos = []) {
   });
 }
 
-module.exports.enviarEmail = enviarEmail;
+export { enviarEmail };
