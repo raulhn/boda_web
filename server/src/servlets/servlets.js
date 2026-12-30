@@ -1,16 +1,26 @@
-import * as confirmaciones from '../logica/confirmaciones.js';
-import * as galeria from '../logica/galeria.js';
-import * as mensajes from '../logica/mensajes.js';
-import { iniciarSesion } from '../logica/usuarios.js';
-import { ErrorHttp, identificador } from '../logica/validacion.js';
+import * as confirmaciones from "../logica/confirmaciones.js";
+import * as galeria from "../logica/galeria.js";
+import * as mensajes from "../logica/mensajes.js";
+import { iniciarSesion } from "../logica/usuarios.js";
+import { ErrorHttp, identificador } from "../logica/validacion.js";
+import { ACCESS_TOKEN, MAX_AGE_ACCESS_TOKEN } from "../logica/constantes.js";
 
 export async function login(req, res) {
+  let token = await iniciarSesion(req.body);
+
+  res.cookie(ACCESS_TOKEN, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: MAX_AGE_ACCESS_TOKEN,
+  });
+
   res.json({ token: await iniciarSesion(req.body) });
 }
 
 export async function confirmarAsistencia(req, res) {
   const { creada } = await confirmaciones.registrarConfirmacion(req.body);
-  res.status(creada ? 201 : 200).json({ mensaje: 'Confirmación registrada' });
+  res.status(creada ? 201 : 200).json({ mensaje: "Confirmación registrada" });
 }
 
 export async function obtenerConfirmaciones(req, res) {
@@ -28,7 +38,7 @@ export async function borrarConfirmacion(req, res) {
 
 export async function contacto(req, res) {
   await mensajes.guardarMensaje(req.body);
-  res.status(201).json({ mensaje: 'Mensaje enviado' });
+  res.status(201).json({ mensaje: "Mensaje enviado" });
 }
 
 export async function obtenerMensajes(req, res) {
@@ -45,7 +55,7 @@ export async function obtenerGaleria(req, res) {
 }
 
 export async function subirImagen(req, res) {
-  if (!req.file) throw new ErrorHttp(400, 'No se ha recibido ninguna imagen');
+  if (!req.file) throw new ErrorHttp(400, "No se ha recibido ninguna imagen");
   res.status(201).json(await galeria.guardarImagen(req.file.buffer));
 }
 
