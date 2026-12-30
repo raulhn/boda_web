@@ -67,6 +67,14 @@ export default function Contacto() {
       >
         ¡Nos vemos el 23 de octubre!
       </p>
+
+      <p style={{ color: "#4E62A6", textAlign: "center" }}>
+        <b>Siguiente aventura: Hasta el fin del mundo</b>
+      </p>
+      <Imagen
+        src="/img/argentina.jpg"
+        alt="Laura y Raúl con sus instrumentos"
+      />
     </div>
   );
 }
