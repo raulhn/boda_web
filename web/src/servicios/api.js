@@ -37,6 +37,8 @@ async function pedir(ruta, { metodo = "GET", cuerpo, token } = {}) {
 
 export const iniciarSesion = (usuario, password) =>
   pedir("/login", { metodo: "POST", cuerpo: { usuario, password } });
+
+export const logout = () => pedir("/logout", { metodo: "POST", cuerpo: {} });
 export const confirmarAsistencia = (cuerpo) =>
   pedir("/confirmar-asistencia", { metodo: "POST", cuerpo });
 export const enviarMensaje = (cuerpo) =>

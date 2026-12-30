@@ -18,6 +18,15 @@ export async function login(req, res) {
   res.json({ token: await iniciarSesion(req.body) });
 }
 
+export async function logout(req, res) {
+  res.clearCookie(ACCESS_TOKEN, { path: "/" });
+  res.json({ mensaje: "Sesión cerrada" });
+}
+
+export async function check(req, res) {
+  res.status(200).json({ mensaje: "Ok" });
+}
+
 export async function confirmarAsistencia(req, res) {
   const { creada } = await confirmaciones.registrarConfirmacion(req.body);
   res.status(creada ? 201 : 200).json({ mensaje: "Confirmación registrada" });

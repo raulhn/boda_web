@@ -19,7 +19,6 @@ export function soloAdministrador(req, res, next) {
   const token = req.cookies.access_token;
   let datos;
   try {
-    if (tipo !== "Bearer") throw new Error("sin token");
     datos = jwt.verify(token, config.jwtSecret, { algorithms: ["HS256"] });
   } catch {
     throw new ErrorHttp(401, "Sesión no válida o caducada");
