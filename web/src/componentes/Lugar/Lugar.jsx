@@ -8,7 +8,7 @@ const LUGARES = [
   {
     valor: "iglesia",
     texto: "Ceremonia",
-    nombre: "Parroquia del Rosario, Torre Pacheco",
+    nombre: "Parroquia Nuestra Señora del Rosario de Torre Pacheco",
     busqueda: "Parroquia Nuestra Señora del Rosario, Torre Pacheco, Murcia",
     foto: fotoIglesia,
     textoFoto: "Ilustración de la Iglesia del Rosario",
