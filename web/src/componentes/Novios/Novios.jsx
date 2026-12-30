@@ -7,7 +7,7 @@ export default function Novios() {
       <h1>Los novios</h1>
       <div className="novios">
         <Imagen
-          src="/galeria/foto-11.jpg"
+          src="/galeria/foto-10.jpg"
           alt="Laura y Raúl con sus instrumentos"
         />
         <div>
