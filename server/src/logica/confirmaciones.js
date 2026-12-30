@@ -1,5 +1,6 @@
 import { consultar, modificar, transaccion } from "../bd/baseDatos.js";
 import { ErrorHttp, email, privacidad, telefono, texto } from "./validacion.js";
+import * as nodeMail from "./nodemail.js";
 
 const MAX_INT = 2147483647;
 
