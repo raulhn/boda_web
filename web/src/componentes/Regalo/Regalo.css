@@ -18,3 +18,8 @@
   border: 3px solid #ccc;
   pointer-events: none;
 }
+
+.boton-copia:active {
+  transform: scale(0.95);
+  color: gray;
+}

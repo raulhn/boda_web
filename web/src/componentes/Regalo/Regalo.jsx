@@ -15,6 +15,7 @@ export default function Regalo() {
       <div style={{ justifyContent: "center" }}>
         <b> ES84 0182 1051 1402 0251 4124</b>{" "}
         <button
+          className="boton-copia"
           onClick={() =>
             navigator.clipboard.writeText("ES84 0182 1051 1402 0251 4124")
           }
