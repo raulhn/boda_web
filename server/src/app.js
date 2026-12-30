@@ -5,6 +5,7 @@ import path from "node:path";
 import { config } from "./config.js";
 import { crearRutas } from "./rutas/rutas.js";
 import cookieParser from "cookie-parser";
+import "dotenv/config";
 
 export function crearApp() {
   const app = express();
