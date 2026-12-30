@@ -1,45 +1,72 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { enviarMensaje } from '../../servicios/api.js';
-import { Boton, Card, Checkbox, EntradaTexto } from '../comunes/comunes.jsx';
-import './Contacto.css';
-
-const INICIAL = { nombre: '', email: '', telefono: '', mensaje: '', privacidad: false };
+import "./Contacto.css";
+import { Imagen } from "../comunes/comunes.jsx";
 
 export default function Contacto() {
-  const [datos, setDatos] = useState(INICIAL);
-  const [estado, setEstado] = useState({ enviando: false, error: '', enviado: false });
-  const cambiar = (campo) => (valor) => setDatos((d) => ({ ...d, [campo]: valor }));
-
-  const enviar = async (evento) => {
-    evento.preventDefault();
-    setEstado({ enviando: true, error: '', enviado: false });
-    try {
-      await enviarMensaje(datos);
-      setDatos(INICIAL);
-      setEstado({ enviando: false, error: '', enviado: true });
-    } catch (error) {
-      setEstado({ enviando: false, error: error.message, enviado: false });
-    }
-  };
-
   return (
     <div className="estrecha contacto">
-      <h1>Contacto</h1>
-      <Card>
-        <form onSubmit={enviar}>
-          <EntradaTexto etiqueta="Nombre" valor={datos.nombre} alCambiar={cambiar('nombre')} required maxLength={100} />
-          <EntradaTexto etiqueta="Email" type="email" valor={datos.email} alCambiar={cambiar('email')} required maxLength={255} />
-          <EntradaTexto etiqueta="Teléfono" type="tel" valor={datos.telefono} alCambiar={cambiar('telefono')} maxLength={30} />
-          <EntradaTexto etiqueta="¿En qué podemos ayudarte?" multilinea valor={datos.mensaje} alCambiar={cambiar('mensaje')} required maxLength={2000} />
-          <Checkbox marcado={datos.privacidad} alCambiar={cambiar('privacidad')} required>
-            Acepto el <Link to="/privacidad" target="_blank">aviso de privacidad</Link>.
-          </Checkbox>
-          {estado.error && <p className="aviso-error" role="alert">{estado.error}</p>}
-          {estado.enviado && <p className="contacto-ok" role="status">Mensaje enviado. Te responderemos pronto.</p>}
-          <Boton type="submit" disabled={estado.enviando}>{estado.enviando ? 'Enviando…' : 'Enviar mensaje'}</Boton>
-        </form>
-      </Card>
+      <Imagen
+        src="/img/Tarjeta_floral_acuarela_de_agradecimiento.png"
+        alt="Laura y Raúl con sus instrumentos"
+      />
+      <p style={{ color: "#4E62A6", textAlign: "center" }}>
+        <b>Estamos en contacto</b>
+      </p>
+
+      <p>
+        Si tenéis alguna duda sobre la boda, necesitáis información adicional o
+        queréis comentarnos cualquier detalle, no dudéis en poneros en contacto
+        con nosotros. ¡Estaremos encantados de ayudaros!
+      </p>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "15px",
+          marginTop: "20px",
+        }}
+      >
+        <a
+          href="https://wa.me/34687188103"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            backgroundColor: "#4E62A6",
+            color: "white",
+            padding: "12px 25px",
+            borderRadius: "25px",
+            textDecoration: "none",
+          }}
+        >
+          Laura · WhatsApp
+        </a>
+
+        <a
+          href="https://wa.me/34618068559"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            backgroundColor: "#4E62A6",
+            color: "white",
+            padding: "12px 25px",
+            borderRadius: "25px",
+            textDecoration: "none",
+          }}
+        >
+          Raúl · WhatsApp
+        </a>
+      </div>
+
+      <p
+        style={{
+          textAlign: "center",
+          color: "#4E62A6",
+          marginTop: "30px",
+        }}
+      >
+        ¡Nos vemos el 23 de octubre!
+      </p>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { BotonRadio, Card } from "../comunes/comunes.jsx";
+import fotoFinca from "../../../Entrada de Finca Jurosa al atardecer.png";
+import fotoIglesia from "../../../Iglesia del Rosario en acuarela.png";
+import { BotonRadio, Card, Imagen } from "../comunes/comunes.jsx";
 import "./Lugar.css";
 
 const LUGARES = [
@@ -8,12 +10,16 @@ const LUGARES = [
     texto: "Ceremonia",
     nombre: "Parroquia del Rosario, Torre Pacheco",
     busqueda: "Parroquia Nuestra Señora del Rosario, Torre Pacheco, Murcia",
+    foto: fotoIglesia,
+    textoFoto: "Ilustración de la Iglesia del Rosario",
   },
   {
     valor: "finca",
     texto: "Celebración",
     nombre: "Finca Jurosa, El Jimenado (Torre Pacheco)",
     busqueda: "Finca Jurosa, El Jimenado, 30708 Torre Pacheco, Murcia",
+    foto: fotoFinca,
+    textoFoto: "Entrada de Finca Jurosa al atardecer",
   },
 ];
 
@@ -26,7 +32,6 @@ export default function Lugar() {
     <div className="lugar">
       <h1>El lugar</h1>
       <BotonRadio
-        leyenda="Mostrar en el mapa"
         nombre="lugar"
         opciones={LUGARES}
         valor={elegido}
@@ -36,6 +41,7 @@ export default function Lugar() {
         titulo={lugar.nombre}
         style={{ width: "100%", maxWidth: "600px", margin: "0 auto" }}
       >
+        <Imagen className="lugar-foto" src={lugar.foto} alt={lugar.textoFoto} />
         <iframe
           key={elegido}
           title={`Mapa de ${lugar.nombre}`}

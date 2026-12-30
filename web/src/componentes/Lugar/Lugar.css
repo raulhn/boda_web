@@ -1,6 +1,12 @@
 .lugar .radios {
   justify-content: center;
 }
+.lugar-foto {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
 .lugar iframe {
   width: 80vw;
   height: 60vh;

@@ -14,25 +14,25 @@ export default function Novios() {
           <Card titulo="Los novios">
             <p>
               Nos conocimos gracias a nuestra pasión compartida por la música,
-              en la Banda de Música del Pasico de Torre Pacheco, aunque nuestros
-              caminos musicales habían sido muy diferentes. Laura comenzó a
-              tocar la trompeta con tan solo seis años, convirtiendo su hobby en
-              su vocación y profesión. Cuando nos conocimos, Laura estaba
-              terminando sus estudios superiores de Trompeta y daba clases de
-              trompeta. Raúl, tras graduarse como ingeniero informático, decidió
-              comenzar su aventura musical en 2017, aprendiendo a tocar el
-              saxofón como afición, sin imaginar adónde le llevaría aquel nuevo
-              hobby.
+              en la Banda del Pasico de Torre Pacheco, aunque nuestros caminos
+              musicales habían sido muy diferentes. Laura comenzó a tocar la
+              trompeta con tan solo seis años, convirtiendo su hobby en su
+              vocación y actual profesión. Cuando nos conocimos, Laura estaba
+              terminando sus estudios superiores de Trompeta y ejercía como
+              profesora en la escuela de música. Raúl, tras graduarse como
+              ingeniero informático, decidió comenzar su aventura musical en
+              2017, aprendiendo a tocar el saxofón como afición, sin imaginar
+              adónde le llevaría aquel nuevo hobby.
             </p>
 
             <p>
               Quienes nos conocéis bien sabéis que Laura es curiosa por
               naturaleza, eurofan incondicional y capaz de recordar aquel
               pequeño detalle que le contaste hace años y que tú mismo ya has
-              olvidado. Raúl, por su parte, es informático y destaca por su
-              paciencia y tranquilidad. No se rinde hasta encontrar la solución
-              a cualquier problema, tanto dentro como fuera del trabajo, y es
-              capaz de resolver un cubo de Rubik incluso con los ojos cerrados.
+              olvidado. Raúl, por su parte, destaca por su paciencia y
+              tranquilidad. No se rinde hasta encontrar la solución a cualquier
+              problema, tanto dentro como fuera del trabajo, y es capaz de
+              resolver un cubo de Rubik incluso con los ojos cerrados.
             </p>
           </Card>
           <Card titulo="Una fecha muy especial: 23/10">

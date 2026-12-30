@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Admin from "./componentes/Admin/Admin.jsx";
 import Confirmacion from "./componentes/Confirmacion/Confirmacion.jsx";
-import Contacto from "./componentes/Contacto/Contacto.jsx";
 import Galeria from "./componentes/Galeria/Galeria.jsx";
 import Inicio from "./componentes/Inicio/Inicio.jsx";
 import Lugar from "./componentes/Lugar/Lugar.jsx";
@@ -10,7 +9,7 @@ import Menu from "./componentes/Menu/Menu.jsx";
 import Novios from "./componentes/Novios/Novios.jsx";
 import Privacidad from "./componentes/Privacidad/Privacidad.jsx";
 import Sobre from "./componentes/Sobre/Sobre.jsx";
-import Regalo from "./componentes/Regalo/Regalo.jsx";
+import Regalo_Conctacto from "./componentes/Regalos_Contacto/Regalos_Contacto.jsx";
 import "./App.css";
 
 export default function App() {
@@ -35,10 +34,9 @@ export default function App() {
               <Route path="/lugar" element={<Lugar />} />
               <Route path="/galeria" element={<Galeria />} />
               <Route path="/confirmar" element={<Confirmacion />} />
-              <Route path="/contacto" element={<Contacto />} />
               <Route path="/privacidad" element={<Privacidad />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/regalos" element={<Regalo />} />
+              <Route path="/regalos" element={<Regalo_Conctacto />} />
               <Route path="*" element={<Inicio />} />
             </Routes>
           </main>
