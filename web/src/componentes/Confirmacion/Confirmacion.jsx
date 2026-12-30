@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { confirmarAsistencia } from "../../servicios/api.js";
+import { obtenerNumConfirmaciones } from "../../servicios/api.js";
 import {
   Boton,
   BotonRadio,
@@ -10,6 +11,7 @@ import {
 } from "../comunes/comunes.jsx";
 import Regalo from "../Regalo/Regalo.jsx";
 import "./Confirmacion.css";
+import { useDatos } from "../../hooks/useDatos.js";
 
 const PERSONA = {
   nombre: "",
@@ -37,6 +39,8 @@ const nombreCompleto = (p) =>
   [p.nombre, p.primerApellido, p.segundoApellido].filter(Boolean).join(" ");
 
 export default function Confirmacion() {
+  const { datos: total } = useDatos(obtenerNumConfirmaciones, null);
+
   const [datos, setDatos] = useState(INICIAL);
   const [acompanante, setAcompanante] = useState(PERSONA);
   const [estado, setEstado] = useState({
@@ -128,6 +132,15 @@ export default function Confirmacion() {
   return (
     <div className="estrecha confirmacion">
       <h1>Confirmar asistencia</h1>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        {total > 0 && (
+          <p className="inicio-accion">
+            Ya somos {total}{" "}
+            {total === 1 ? "invitado confirmado" : "invitados confirmados"}.
+          </p>
+        )}
+      </div>
+
       <Card>
         <form onSubmit={revisar}>
           <BotonRadio
