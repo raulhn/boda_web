@@ -18,7 +18,7 @@ export default function App() {
   const [sobre, setSobre] = useState(
     () =>
       !pathname.startsWith("/admin") &&
-      !pathname.starstWith("/privacidad") &&
+      !pathname.startsWith("/privacidad") &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
