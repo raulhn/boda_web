@@ -213,6 +213,7 @@ export default function Confirmacion() {
             </fieldset>
           )}
 
+          <Regalo />
           <Checkbox
             marcado={datos.privacidad}
             alCambiar={cambiar("privacidad")}
@@ -230,7 +231,7 @@ export default function Confirmacion() {
               {estado.error}
             </p>
           )}
-          <Regalo />
+
           <Boton type="submit">Enviar</Boton>
         </form>
       </Card>
